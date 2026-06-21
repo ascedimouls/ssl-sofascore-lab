@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sofascore 知识速查 · 网站用途说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f6fa;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* 深色头图 */
+        .hero {
+            background: #0b1a2e;
+            background-image: radial-gradient(circle at 25% 30%, #1b334f 0%, #0b1a2e 80%);
+            padding: 3.5rem 2rem 3rem;
+            text-align: center;
+            color: #e6edf5;
+            border-bottom: 4px solid #2f7cb4;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            color: #9bb9d8;
+            max-width: 680px;
+            margin: 0 auto 1.8rem;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #2f7cb4;
+            color: #fff;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.35rem 1.2rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        /* 正文浅色容器 */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem 4rem;
+        }
+
+        /* 目录感布局 —— 卡片网格 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 2.8rem 0 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.6rem 1.6rem 1.9rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 20, 40, 0.06);
+            transition: box-shadow 0.2s ease, transform 0.15s;
+            border: 1px solid #e9edf3;
+        }
+
+        .card:hover {
+            box-shadow: 0 14px 28px rgba(0, 34, 68, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .card h3::before {
+            content: "▹";
+            color: #2f7cb4;
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #334155;
+            margin: 0.4rem 0 0.6rem;
+        }
+
+        .card .meta {
+            font-size: 0.85rem;
+            color: #65748c;
+            border-top: 1px solid #eef2f7;
+            padding-top: 0.8rem;
+            margin-top: 0.6rem;
+        }
+
+        /* 提示区／FAQ 摘要 */
+        .info-highlight {
+            background: #ffffff;
+            border-left: 6px solid #2f7cb4;
+            border-radius: 14px;
+            padding: 1.8rem 2rem;
+            margin: 2.6rem 0 2.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .info-highlight h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-highlight ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-highlight li {
+            padding: 0.4rem 0 0.4rem 1.8rem;
+            position: relative;
+            color: #1e293b;
+            font-size: 0.98rem;
+        }
+
+        .info-highlight li::before {
+            content: "▪";
+            color: #2f7cb4;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.8rem 2rem 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+            border: 1px solid #e3eaf2;
+        }
+
+        .faq-mini h2 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #0b1a2e;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #dce4ed;
+            padding-bottom: 0.6rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.1rem;
+        }
+
+        .faq-item strong {
+            color: #1e3a5f;
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .faq-item p {
+            color: #334155;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* 链接强调色 */
+        a {
+            color: #1b6b9e;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b6cde0;
+            transition: color 0.1s, border-color 0.15s;
+        }
+
+        a:hover {
+            color: #0a3f62;
+            border-bottom-color: #1b6b9e;
+        }
+
+        .footer-note {
+            margin-top: 3rem;
+            padding: 1.5rem 0 0.5rem;
+            border-top: 1px solid #dce4ed;
+            font-size: 0.9rem;
+            color: #5a6b82;
+            text-align: center;
+        }
+
+        .footer-note a {
+            font-weight: 500;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .sub {
+                font-size: 1rem;
+            }
+            .container {
+                padding: 1.6rem 1.2rem 3rem;
+            }
+            .card {
+                padding: 1.3rem;
+            }
+            .info-highlight, .faq-mini {
+                padding: 1.3rem;
+            }
+            .grid {
+                gap: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2.2rem 1rem 2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>sofascore · 一眼识别</h1>
+        <p class="sub">体育数据与即时比分的集中站 —— 快速了解这个平台到底提供什么。</p>
+        <span class="badge">知识库入口 · 用途说明</span>
+    </header>
+
+    <main class="container">
+
+        <!-- 介绍区 + 核心指向链接自然嵌入 -->
+        <section style="margin-bottom: 1.6rem;">
+            <p style="font-size: 1.05rem; max-width: 780px;">
+                <strong>sofascore</strong> 是一个面向体育迷的实时数据平台，覆盖足球、篮球、网球、冰球等数十个项目。
+                不少人第一次看到 <a href="https://ssl-sofascore.com">sofascore</a> 时，会好奇它和普通比分网站有何区别。
+                实际上，它的核心是「数据可视化 + 比赛追踪」：不仅有比分、赛程、阵容，还提供赛事统计、热图、趋势对比等进阶信息。
+            </p>
+        </section>
+
+        <!-- 目录感卡片网格：四个特点 -->
+        <div class="grid">
+            <div class="card">
+                <h3>即时比分与赛程</h3>
+                <p>覆盖 30+ 联赛和杯赛，从五大联赛到小众锦标赛，比分更新延迟极低，支持按日期、联赛筛选。</p>
+                <div class="meta">更新频率 ≈ 每 10 秒刷新</div>
+            </div>
+            <div class="card">
+                <h3>深度统计数据</h3>
+                <p>射门、控球率、传球成功率、预期进球 (xG) …… 每场比赛都附带可视化图表，辅助分析走势。</p>
+                <div class="meta">适合数据爱好者与轻量分析</div>
+            </div>
+            <div class="card">
+                <h3>球员/队伍档案</h3>
+                <p>查看球员赛季数据、近期状态、位置热图，队伍交锋记录与排名变化，信息结构清晰。</p>
+                <div class="meta">档案内容基于公开赛事数据</div>
+            </div>
+            <div class="card">
+                <h3>多端同步体验</h3>
+                <p>网页端与移动端设计统一，收藏比赛后可在不同设备查看同样关注的赛事。</p>
+                <div class="meta">需要免费账户同步偏好</div>
+            </div>
+        </div>
+
+        <!-- 说明区：平台使用场景 -->
+        <div class="info-highlight">
+            <h2>常见使用场景</h2>
+            <ul>
+                <li>快速查看正在进行或即将开始的比赛，无需跳转多个平台。</li>
+                <li>赛前分析双方近期数据：场均进球、防守漏洞、关键球员状态。</li>
+                <li>赛后回顾比赛关键事件与统计图表，辅助理解走势。</li>
+                <li>对比不同联赛风格差异（例如控球率分布、犯规频率）。</li>
+                <li>作为轻量级数据工具，配合其他分析资源交叉参考。</li>
+            </ul>
+        </div>
+
+        <!-- 提示区 + FAQ 摘要 -->
+        <div class="faq-mini">
+            <h2>FAQ 摘要 · 快速澄清</h2>
+            <div class="faq-item">
+                <strong>这个网站是官方数据源吗？</strong>
+                <p>sofascore 汇总来自多家数据供应商的公开信息，并非联赛官方直发，但准确度在行业内口碑较好。</p>
+            </div>
+            <div class="faq-item">
+                <strong>是否需要注册才能使用？</strong>
+                <p>浏览比分、赛程、基础统计无需注册；收藏比赛、设置提醒等功能需要免费账户。</p>
+            </div>
+            <div class="faq-item">
+                <strong>移动端 App 和网页数据一样吗？</strong>
+                <p>数据源一致，界面布局针对触屏优化；网页版适合大屏多任务操作。</p>
+            </div>
+            <div class="faq-item">
+                <strong>数据覆盖哪些运动？</strong>
+                <p>足球、篮球、网球、冰球、美式足球、棒球、排球、手球、橄榄球等超过 20 个项目。</p>
+            </div>
+        </div>
+
+        <!-- 提示区：关于链接的自然强调 -->
+        <div style="background: #eef3f9; border-radius: 14px; padding: 1.6rem 2rem; margin: 1.6rem 0 0.5rem;">
+            <p style="margin: 0; font-size: 0.98rem; color: #1e3a5f;">
+                💡 如果你希望直接体验上述所有功能，可以打开 <a href="https://ssl-sofascore.com">sofascore</a> 浏览当日赛程或搜索特定联赛。
+                页面加载后默认展示热门比赛，左上角菜单可切换运动项目。
+            </p>
+        </div>
+
+        <!-- 相关信息区：简洁归纳 -->
+        <div style="margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 1.8rem; justify-content: space-between; border-top: 1px solid #dce4ed; padding-top: 2rem;">
+            <div style="min-width: 160px;">
+                <span style="font-weight: 600; color: #0b1a2e;">适合人群</span><br>
+                <span style="color: #475569;">体育迷、轻度数据党、赛前参考用户</span>
+            </div>
+            <div style="min-width: 160px;">
+                <span style="font-weight: 600; color: #0b1a2e;">内容性质</span><br>
+                <span style="color: #475569;">赛事信息聚合 · 非官方原始数据</span>
+            </div>
+            <div style="min-width: 160px;">
+                <span style="font-weight: 600; color: #0b1a2e;">可比工具</span><br>
+                <span style="color: #475569;">Flashscore、365Scores 等，各具侧重</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <span>页面仅为用途说明，数据以实际平台为准 · 反馈建议可参考 <a href="https://ssl-sofascore.com">sofascore</a> 站内帮助</span>
+        </div>
+
+    </main>
+</body>
+</html>
